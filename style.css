@@ -444,6 +444,22 @@ section {
   margin-bottom: 0.35rem;
 }
 
+.semester-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.semester-status::before {
+  content: "";
+  width: 0.52rem;
+  height: 0.52rem;
+  flex: 0 0 0.52rem;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 0 4px rgba(134, 239, 172, 0.12);
+}
+
 .panel-metrics span {
   color: var(--muted);
   font-size: 0.88rem;

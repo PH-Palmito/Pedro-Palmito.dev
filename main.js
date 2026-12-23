@@ -5,6 +5,39 @@ const contactForm = document.getElementById("contact-form");
 const formFeedback = document.getElementById("form-feedback");
 const revealItems = document.querySelectorAll(".reveal");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const semesterStatus = document.getElementById("semester-status");
+const semesterDescription = document.getElementById("semester-description");
+
+function updateSemesterStatus() {
+  const currentDate = new Date();
+  const firstSeventhSemester = new Date(2027, 0, 1);
+  const firstEighthSemester = new Date(2027, 6, 1);
+  const graduationDate = new Date(2028, 0, 1);
+
+  if (currentDate >= graduationDate) {
+    if (semesterStatus) {
+      semesterStatus.textContent = "Formado";
+    }
+
+    if (semesterDescription) {
+      semesterDescription.textContent = "Sou formado em Engenharia de Software";
+    }
+
+    return;
+  }
+
+  const semester = currentDate >= firstEighthSemester ? 8 : currentDate >= firstSeventhSemester ? 7 : 6;
+
+  if (semesterStatus) {
+    semesterStatus.textContent = `${semester}º semestre`;
+  }
+
+  if (semesterDescription) {
+    semesterDescription.textContent = `Atualmente curso o ${semester}º semestre de Engenharia de Software`;
+  }
+}
+
+updateSemesterStatus();
 
 if (mobileMenuButton && mobileMenu) {
   mobileMenuButton.addEventListener("click", () => {
